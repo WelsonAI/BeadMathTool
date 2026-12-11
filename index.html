@@ -803,43 +803,49 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="math-lab-theme.css" />
+  <link rel="stylesheet" href="block-operations-shell.css" />
 </head>
 
 <body>
   <main class="tool">
-    <section class="top-panel">
+    <header class="top-panel">
       <div class="top-toolbar">
-        <div class="lang-switch" aria-label="Language and sound">
-          <select class="lang-select" id="languageSelect" aria-label="Language">
+        <div class="math-lab-brand">
+          <img class="math-lab-mark" src="edcloud-app-icon.png" alt="" aria-hidden="true" draggable="false" />
+          <span class="math-lab-brand-copy">
+            <span class="math-lab-brand-title brand-en">Explore with Beads!</span>
+            <span class="math-lab-brand-title brand-zh" lang="zh">一起来探索算珠！</span>
+            <span class="math-lab-brand-title brand-bm" lang="ms">Jom Teroka Manik!</span>
+            <small class="math-lab-subtitle sub-en">Build numbers on the counting frame.</small>
+            <small class="math-lab-subtitle sub-zh" lang="zh">在算珠架上摆出数字。</small>
+            <small class="math-lab-subtitle sub-bm" lang="ms">Bina nombor pada kerangka manik.</small>
+          </span>
+        </div>
+        <div class="header-actions">
+          <button class="math-fullscreen" id="mathFullscreen" type="button"><span aria-hidden="true">⛶</span><span class="fullscreen-label">Full screen</span></button>
+          <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound: On</button>
+          <select class="lang-select" id="languageSelect" aria-label="Language" hidden>
             <option value="en">English</option>
             <option value="zh">中文</option>
             <option value="bm">Bahasa Melayu</option>
           </select>
-          <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound: On</button>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button type="button" data-ui-lang="bm" aria-pressed="false">BM</button>
+            <button type="button" data-ui-lang="zh" aria-pressed="false">中文</button>
+            <button type="button" data-ui-lang="en" class="active" aria-pressed="true">EN</button>
+          </div>
         </div>
-
-        <div class="mode-switch" role="group" aria-label="Learning mode">
-          <button class="mode-btn" id="freeModeBtn" type="button" aria-pressed="true">Free</button>
-          <button class="mode-btn" id="practiceModeBtn" type="button" aria-pressed="false">Practice</button>
-        </div>
       </div>
+    </header>
 
-      <div class="instruction-line" id="instructionLine">Add or remove beads to explore place value.</div>
+    <nav class="mode-switch" role="group" aria-label="Learning mode">
+      <button class="mode-btn" id="freeModeBtn" type="button" aria-pressed="true">Free</button>
+      <button class="mode-btn" id="practiceModeBtn" type="button" aria-pressed="false">Practice</button>
+    </nav>
 
-      <div class="display">
-        <div class="number-line hidden" id="numberDisplay">0</div>
-        <div class="word-line hidden" id="wordDisplay"></div>
-      </div>
-
-      <div class="answer-controls" id="answerControls" aria-label="Answer controls">
-        <button class="answer-btn" id="answerBtn" type="button">Answer</button>
-        <button class="speak-btn" id="speakBtn" type="button" aria-label="Speak" disabled>🔊</button>
-      </div>
-
-      <div class="practice-feedback hidden" id="practiceFeedback" role="status" aria-live="polite"></div>
-    </section>
-
-    <section class="control-panel" aria-label="Number controls">
+    <div class="math-workspace">
+      <section class="control-panel" aria-label="Number controls">
       <div class="control-row" id="freeControls">
         <label class="input-label" id="keyNumberLabel" for="keyNumberInput">Number</label>
         <input class="number-input" id="keyNumberInput" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0" />
@@ -862,9 +868,35 @@
       </div>
 
       <div class="input-error hidden" id="inputError" role="alert"></div>
-    </section>
+      </section>
 
-    <section class="workspace" id="workspace" aria-label="Counting frame">
+      <section class="visual-panel">
+        <div class="lab-heading">
+          <div><span class="lab-eyebrow" data-lab-copy="eyebrow">动手试试！</span><h2 data-lab-copy="title">珠子计数实验室</h2></div>
+          <span class="lab-badge" data-lab-copy="badge">自由数字</span>
+        </div>
+        <div class="lab-hero">
+        <div class="visual-head">
+          <div class="instruction-line" id="instructionLine">Add or remove beads to explore place value.</div>
+          <div class="answer-controls" id="answerControls" aria-label="Answer controls">
+            <button class="answer-btn" id="answerBtn" type="button">Answer</button>
+            <button class="speak-btn" id="speakBtn" type="button" aria-label="Speak" disabled>🔊</button>
+          </div>
+        </div>
+        <div class="display">
+          <div class="number-line hidden" id="numberDisplay">0</div>
+          <div class="word-line hidden" id="wordDisplay"></div>
+        </div>
+        </div>
+        <div class="lab-panel">
+        <div class="practice-feedback hidden" id="practiceFeedback" role="status" aria-live="polite"></div>
+
+        <section class="workspace" id="workspace" aria-label="Counting frame">
+      <div class="lab-zoom" role="group" aria-label="Zoom">
+        <button class="lab-zoom-out" type="button" aria-label="Zoom out">−</button>
+        <output class="lab-zoom-value" aria-live="polite">100%</output>
+        <button class="lab-zoom-in" type="button" aria-label="Zoom in">+</button>
+      </div>
       <div class="stand-stage" id="standStage">
         <div class="rod-focus" data-focus-rod="0"></div>
         <div class="rod-focus" data-focus-rod="1"></div>
@@ -874,9 +906,9 @@
         <div class="rod-label" data-label-rod="1"></div>
         <div class="rod-label" data-label-rod="2"></div>
       </div>
-    </section>
+        </section>
 
-    <section class="tray" id="beadTray" aria-label="Bead tray">
+        <section class="tray" id="beadTray" aria-label="Bead tray">
       <button class="source-card" type="button" data-rod="0">
         <img class="source-img" src="assets/bead_purple.png" alt="100 bead" />
         <span class="source-value">100</span>
@@ -892,13 +924,17 @@
         <span class="source-value">1</span>
         <span class="source-action">Add bead</span>
       </button>
-    </section>
+        </section>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div class="forest-footer" aria-hidden="true">
     <img src="assets/forest-footer.png" alt="" />
   </div>
 
+  <script src="math-lab-shell.js"></script>
   <script>
     const workspace = document.getElementById("workspace");
     const standStage = document.getElementById("standStage");
