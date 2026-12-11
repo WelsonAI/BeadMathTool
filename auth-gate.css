@@ -72,3 +72,99 @@ body.auth-pending .forest-footer {
 @media (prefers-reduced-motion: reduce) {
   .auth-indicator { animation: none; }
 }
+
+/* Shared EdCloud loading appearance, matched to SmartGeometryLab Math Year 2. */
+.auth-gate,
+.auth-gate * {
+  box-sizing: border-box;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  overflow: auto;
+  place-items: center;
+  color: #3f2b14;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  background:
+    radial-gradient(circle at 24px 24px, rgba(255, 255, 255, .78) 0 5px, transparent 5.5px) 0 0 / 156px 156px,
+    linear-gradient(180deg, #fffaf0 0%, #ffe094 100%);
+}
+
+.auth-gate[hidden] {
+  display: none !important;
+}
+
+.auth-gate .auth-card {
+  width: min(520px, 100%);
+  padding: 38px 32px;
+  text-align: center;
+  border: 4px solid #5a2c0c;
+  border-radius: 24px;
+  background: rgba(255, 252, 244, .96);
+  box-shadow: 0 5px 0 rgba(67, 39, 17, .22), 0 14px 30px rgba(122, 53, 14, .15);
+}
+
+.auth-gate .auth-card h1 {
+  margin: 0 0 12px;
+  color: #3f2b14;
+  font-family: inherit;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.auth-gate .auth-card p {
+  margin: 0;
+  color: #775521;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.auth-gate .auth-indicator {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 22px;
+  border: 7px solid #fff0ca;
+  border-top-color: #f5851f;
+  border-radius: 50%;
+  animation: edcloud-auth-spin .8s linear infinite;
+}
+
+.auth-gate.is-error .auth-card {
+  border-color: rgba(186, 63, 69, .35);
+}
+
+.auth-gate.is-error .auth-indicator {
+  display: grid;
+  color: #ba3f45;
+  font-size: 32px;
+  font-weight: 800;
+  border: 3px solid currentColor;
+  animation: none;
+  place-items: center;
+}
+
+.auth-gate.is-error .auth-indicator::before {
+  content: "!";
+}
+
+@keyframes edcloud-auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-gate .auth-indicator { animation: none; }
+}

@@ -942,19 +942,6 @@
     <img src="assets/forest-footer.png" alt="" />
   </div>
 
-  <script>
-    if (location.protocol === "file:") {
-      const gate = document.getElementById("authGate");
-      gate.classList.add("is-error");
-      gate.setAttribute("role", "alert");
-      gate.setAttribute("aria-live", "assertive");
-      document.getElementById("authTitle").textContent = "Authentication required";
-      document.getElementById("authMessage").textContent =
-        "Please open this tool from EdCloud. / Sila buka alat ini melalui EdCloud. / 请从 EdCloud 打开此工具。";
-      document.getElementById("authTitle").setAttribute("tabindex", "-1");
-      document.getElementById("authTitle").focus();
-    }
-  </script>
   <script type="module" src="auth-bootstrap.js" data-startup-scripts="math-lab-shell.js app.js"></script>
 </body>
 </html>
