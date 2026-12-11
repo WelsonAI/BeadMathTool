@@ -1,0 +1,366 @@
+/* The classroom shell is intentionally matched to BlockOperationsTool/numberline-theme.css.
+   Original bead, soroban and block interaction styles remain in the page itself. */
+:root {
+  --lab-ink: #3b210f;
+  --lab-brown: #5a2c0c;
+  --lab-paper: #fffaf0;
+  --lab-cream: #fff4d8;
+  --lab-yellow: #ffc129;
+  --lab-teal: #176b58;
+  --lab-shadow: 0 5px 0 rgba(90,44,12,.23);
+}
+html { height: auto; min-height: 100%; overflow-x: hidden; background: #ffe094; }
+body, body[data-mode="free"] {
+  position: relative;
+  min-width: 320px;
+  height: auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--lab-ink);
+  background:
+    radial-gradient(ellipse 92px 36px at 8% 13%, rgba(255,255,255,.78) 0 42%, transparent 45%),
+    radial-gradient(ellipse 130px 44px at 83% 9%, rgba(255,255,255,.68) 0 43%, transparent 46%),
+    radial-gradient(circle at 93% 6%, rgba(255,193,41,.92) 0 42px, transparent 43px),
+    linear-gradient(180deg, #fffaf0 0%, #fff4d8 48%, #ffe094 100%);
+  background-size: auto;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  text-align: left;
+}
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.53) 0 4px, transparent 5px) 0 0 / 180px 160px;
+}
+body:has(#languageSelect option[value="zh"]:checked) { font-family: KaiTi, STKaiti, "Kaiti SC", "Microsoft YaHei", sans-serif; }
+.forest-footer { display: none !important; }
+.tool, body[data-mode="free"] .tool {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(1680px, calc(100% - 28px));
+  height: auto;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 15px 0 34px;
+  overflow: visible;
+  text-align: left;
+}
+.top-panel, body:not(.answer-shown) .top-panel {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.top-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 54px; }
+.math-lab-brand { display: inline-flex; align-items: center; justify-content: flex-start; gap: 12px; min-width: 0; font-size: 18px; white-space: normal; }
+.math-lab-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  padding: 0;
+  object-fit: contain;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 5px 0 rgba(90,44,12,.2);
+}
+.math-lab-brand-copy { display: block; min-width: 0; line-height: 1.1; }
+.math-lab-brand-title { color: var(--lab-ink); font-size: clamp(24px,2.7vw,35px); font-weight: 900; }
+.math-lab-subtitle { margin-top: 4px; color: #79502a; font-size: 13px; font-weight: 700; }
+.header-actions, .math-lab-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: auto; flex-wrap: wrap; }
+.math-fullscreen, .sound-toggle, .bead-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-height: 50px;
+  height: auto;
+  padding: 8px 13px;
+  border: 3px solid var(--lab-brown);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: var(--lab-shadow);
+  color: var(--lab-ink);
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.math-fullscreen span:first-child { font-size: 22px; line-height: 1; }
+.sound-toggle[aria-pressed="true"], .bead-sound-toggle[aria-pressed="true"] { background: #fff0ca; }
+.language-switch, .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  min-height: 50px;
+  margin: 0;
+  padding: 3px;
+  border: 3px solid var(--lab-brown);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: var(--lab-shadow);
+}
+.language-switch button, .lang-switch button { min-width: 48px; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; color: var(--lab-ink); font-weight: 800; white-space: nowrap; }
+.language-switch button.active, .lang-switch button.active { background: var(--lab-yellow); box-shadow: inset 0 0 0 2px var(--lab-brown); }
+.tool > .mode-switch, .math-lab-mode-tab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.tool > .mode-switch .mode-btn, .math-lab-mode-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  width: 100%;
+  padding: 10px;
+  border: 3px solid var(--lab-brown);
+  border-radius: 17px;
+  background: var(--lab-paper);
+  box-shadow: var(--lab-shadow);
+  color: var(--lab-ink);
+  font-size: clamp(20px,1.9vw,27px);
+  font-weight: 900;
+}
+.tool > .mode-switch .mode-btn[aria-pressed="true"], .math-lab-mode-tab { background: var(--lab-yellow); box-shadow: 0 5px 0 #9d672b, 0 9px 18px rgba(106,72,29,.18); }
+.math-lab-mode-tab { grid-template-columns: 1fr; }
+.math-workspace, .math-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "controls" "visual";
+  gap: 11px;
+  min-height: 0;
+  align-items: stretch;
+}
+.number-input-panel, .control-panel, .mode-panel {
+  grid-area: controls;
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 14px;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255,250,240,.94);
+  box-shadow: 0 14px 32px rgba(122,53,14,.18);
+}
+.number-input-panel::before, .control-panel::before, .mode-panel::before {
+  content: "Number settings";
+  flex: 0 0 auto;
+  color: #935009;
+  font-size: 15px;
+  font-weight: 900;
+}
+body:has(#languageSelect option[value="zh"]:checked) .number-input-panel::before,
+body:has(#languageSelect option[value="zh"]:checked) .control-panel::before,
+body:has(#languageSelect option[value="zh"]:checked) .mode-panel::before { content: "数字设置"; }
+body:has(#languageSelect option[value="bm"]:checked) .number-input-panel::before,
+body:has(#languageSelect option[value="bm"]:checked) .control-panel::before,
+body:has(#languageSelect option[value="bm"]:checked) .mode-panel::before { content: "Tetapan nombor"; }
+.control-row, .input-row, .input-row#freeInputRow {
+  display: flex;
+  flex: 1 1 650px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: auto;
+  min-width: 0;
+}
+.control-row.hidden, .input-row.hidden { display: none !important; }
+.input-label { color: #704414; font-size: 15px; font-weight: 900; }
+.number-input, .difficulty-select {
+  width: min(270px,100%);
+  min-height: 43px;
+  margin: 0;
+  padding: 7px 12px;
+  border: 2px solid #d6ae72;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--lab-ink);
+  font-size: 18px;
+}
+.show-number-btn, .reset-btn, .practice-btn, .build-btn, .workspace-reset, .input-icon-btn {
+  width: auto;
+  min-height: 43px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 3px solid var(--lab-brown);
+  border-radius: 14px;
+  background: var(--lab-paper);
+  box-shadow: var(--lab-shadow);
+  color: var(--lab-ink);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.show-number-btn, #newQuestionBtn, #buildFreeBtn { background: var(--lab-yellow); }
+.input-error { flex-basis: 100%; margin: 0; }
+.visual-panel, .main-area {
+  grid-area: visual;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 15px;
+  overflow: visible;
+  border: 7px solid var(--lab-brown);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255,255,255,.07) 0 3px, transparent 4px) 0 0 / 74px 74px,
+    radial-gradient(circle at 8% 88%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 57px 57px,
+    linear-gradient(145deg,#984414 0%,#7a350e 56%,#4a210b 100%);
+  box-shadow: 0 14px 32px rgba(122,53,14,.18), inset 0 0 0 3px rgba(255,255,255,.12);
+  color: #fff;
+  text-align: left;
+}
+.lab-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lab-eyebrow { display: block; color: #fff0ca; font-size: 16px; font-weight: 900; }
+.lab-heading h2 { margin: 3px 0 0; color: #fff; font-size: clamp(29px,3.1vw,42px); line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.lab-badge { flex: 0 0 auto; padding: 10px 14px; border: 3px solid var(--lab-brown); border-radius: 14px; background: var(--lab-yellow); color: var(--lab-ink); font-size: 18px; font-weight: 900; }
+.lab-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 112px;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 4px solid var(--lab-yellow);
+  border-radius: 20px 12px 20px 12px;
+  background: var(--lab-cream);
+  box-shadow: 0 5px 0 rgba(74,33,11,.38), inset 0 0 0 3px rgba(255,255,255,.72);
+  color: var(--lab-ink);
+  text-align: center;
+}
+.visual-head, .math-lab-visual-head { position: static; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 0; pointer-events: auto; }
+.instruction-line, .math-lab-visual-heading { max-width: none; min-height: 0; color: #8b5c17; font-size: 15px; font-weight: 900; text-align: left; }
+.answer-controls { display: flex; align-items: center; gap: 8px; margin: 0; }
+.answer-btn, .speak-btn { min-height: 43px; border: 2px solid var(--lab-brown); border-radius: 12px; background: #fff; box-shadow: var(--lab-shadow); color: var(--lab-ink); }
+.lab-hero .display, body:not(.answer-shown) .main-area .display { display: flex; flex-direction: column; align-items: center; justify-content: center; position: static; width: 100%; min-height: 55px; margin: 0; padding: 0; color: var(--lab-ink); text-align: center; }
+.lab-hero .display:has(.number-line.hidden)::after { content: "?"; color: var(--lab-ink); font-size: clamp(38px,4.4vw,62px); font-weight: 900; line-height: 1; }
+.lab-hero .number-line { color: #4a210b; font-size: clamp(38px,4.4vw,62px); line-height: 1; }
+.lab-hero .word-line { color: #6f532c; font-size: 15px; }
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 12px;
+  border: 3px solid rgba(255,255,255,.78);
+  border-radius: 20px;
+  background: linear-gradient(180deg,#fffaf0,#fff0d2);
+  color: var(--lab-ink);
+}
+.practice-feedback:not(.hidden) { margin-bottom: 10px; }
+.lab-stage, .workspace {
+  position: relative;
+  width: 100%;
+  min-height: calc(580px * var(--lab-zoom,1));
+  margin: 0;
+  padding: 58px 12px 20px;
+  border: 2px solid #dfb575;
+  border-radius: 18px;
+  background: #fffaf0;
+  box-shadow: none;
+  color: var(--lab-ink);
+}
+.lab-stage { display: grid; place-items: center; overflow: auto; }
+.lab-zoom {
+  position: absolute;
+  z-index: 10;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border: 2px solid #d6ae72;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--lab-shadow);
+}
+.lab-zoom button { display: grid; place-items: center; width: 40px; height: 39px; padding: 0; border: 1px solid #d6ae72; border-radius: 8px; background: #fffaf0; box-shadow: none; color: var(--lab-brown); font-size: 25px; font-weight: 900; cursor: pointer; }
+.lab-zoom button:disabled { opacity: .45; cursor: default; }
+.lab-zoom-value { min-width: 58px; color: var(--lab-brown); font-size: 18px; font-weight: 900; text-align: center; }
+.abacus-wrap { width: min(calc(860px * var(--lab-zoom,1)),100%); max-width: none; margin: 0 auto; }
+.stand-stage { height: min(calc(510px * var(--lab-zoom,1)),calc(100% - 12px)); }
+.workspace { touch-action: none; }
+.workspace .stand-stage { max-width: none; }
+.workspace + .tray { margin-top: 10px; }
+.tray { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; width: 100%; min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.source-card { min-width: 0; border: 2px solid #d4b979; border-radius: 12px; background: #fffaf0; box-shadow: var(--lab-shadow); }
+.place-rule-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; width: 100%; margin-top: 12px; }
+.place-rule { justify-content: center; min-height: 65px; padding: 8px; border: 2px solid #d4b979; border-radius: 14px; background: #fffaf0; box-shadow: var(--lab-shadow); }
+body.lab-fullscreen .tool, body.lab-fullscreen[data-mode="free"] .tool { width: min(2200px,calc(100% - 28px)); }
+body.lab-fullscreen .lab-stage, body.lab-fullscreen .workspace { min-height: min(75vh,900px); }
+@media (max-width: 800px) {
+  .top-toolbar, .top-panel { flex-wrap: wrap; }
+  .top-toolbar { justify-content: center; }
+  .header-actions, .math-lab-header-actions { justify-content: center; width: 100%; }
+  .number-input-panel, .control-panel, .mode-panel { padding: 12px; }
+  .number-input-panel::before, .control-panel::before, .mode-panel::before { flex-basis: 100%; }
+  .lab-heading h2 { font-size: 30px; }
+  .lab-stage, .workspace { min-height: 500px; }
+  .place-rule-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .tool, body[data-mode="free"] .tool { width: calc(100% - 16px); padding-top: 10px; }
+  .math-lab-brand { gap: 8px; }
+  .math-lab-mark { width: 42px; height: 42px; flex-basis: 42px; }
+  .math-lab-brand-title { font-size: 21px; }
+  .math-lab-subtitle { font-size: 11px; }
+  .math-fullscreen, .sound-toggle, .bead-sound-toggle { min-height: 42px; padding: 5px 7px; font-size: 12px; }
+  .fullscreen-label { position: static; width: auto; height: auto; clip-path: none; }
+  .language-switch button, .lang-switch button { min-width: 36px; padding: 5px 7px; font-size: 12px; }
+  .tool > .mode-switch .mode-btn, .math-lab-mode-tab { min-height: 52px; font-size: 18px; }
+  .control-row, .input-row, .input-row#freeInputRow { flex-basis: 100%; }
+  .number-input, .difficulty-select { width: 100%; flex: 1 1 140px; }
+  .visual-panel, .main-area { padding: 9px; border-width: 5px; }
+  .lab-heading h2 { font-size: 25px; }
+  .lab-badge { padding: 7px; font-size: 12px; }
+  .lab-hero { padding: 8px; }
+  .visual-head, .math-lab-visual-head { flex-wrap: wrap; }
+  .lab-panel { padding: 7px; }
+  .lab-stage, .workspace { min-height: 380px; padding: 54px 5px 8px; }
+}
+
+/* Counting-frame layout: the original rods and bead tray stay interactive. */
+.visual-panel .workspace { flex: 0 0 auto; min-height: calc(600px * var(--lab-zoom,1)); overflow: hidden; }
+.visual-panel .stand-stage { height: min(calc(520px * var(--lab-zoom,1)),calc(100% - 60px)); }
+.visual-panel .tray { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 12px; }
+.visual-panel .source-card { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 78px; height: auto; padding: 8px; font-size: 19px; }
+.visual-panel .source-img { width: 55px; height: 55px; }
+@media (max-width: 560px) {
+  .visual-panel .workspace { min-height: calc(440px * var(--lab-zoom,1)); }
+  .visual-panel .tray { grid-template-columns: 1fr; }
+}
