@@ -1020,7 +1020,12 @@
       });
     }
 
-    window.addEventListener("load", () => setTimeout(preloadMalayAudio, 300), { once: true });
+    const scheduleMalayAudioPreload = () => setTimeout(preloadMalayAudio, 300);
+    if (document.readyState === "complete") {
+      scheduleMalayAudioPreload();
+    } else {
+      window.addEventListener("load", scheduleMalayAudioPreload, { once: true });
+    }
     document.addEventListener("pointerdown", event => {
       if (!event.target.closest("#speakBtn")) preloadMalayAudio();
     }, { once: true });

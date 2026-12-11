@@ -805,10 +805,18 @@
   </style>
   <link rel="stylesheet" href="math-lab-theme.css" />
   <link rel="stylesheet" href="block-operations-shell.css" />
+  <link rel="stylesheet" href="auth-gate.css" />
 </head>
 
-<body>
-  <main class="tool">
+<body class="auth-pending">
+  <section class="auth-gate" id="authGate" role="status" aria-live="polite" aria-atomic="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <span class="auth-indicator" aria-hidden="true"></span>
+      <h1 id="authTitle">Connecting to EdCloud…</h1>
+      <p id="authMessage">Please wait while your secure tool session is verified.</p>
+    </div>
+  </section>
+  <main class="tool" inert aria-hidden="true">
     <header class="top-panel">
       <div class="top-toolbar">
         <div class="math-lab-brand">
@@ -934,7 +942,6 @@
     <img src="assets/forest-footer.png" alt="" />
   </div>
 
-  <script src="math-lab-shell.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="auth-bootstrap.js" data-startup-scripts="math-lab-shell.js app.js"></script>
 </body>
 </html>
